@@ -240,9 +240,26 @@ def main_page() -> None:
         """
         <style>
             body { background: #f5f7fb; }
+            .q-table {
+                width: 100%;
+                table-layout: fixed;
+            }
+            .q-table th,
+            .q-table td {
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                vertical-align: top;
+            }
             .q-table th { font-weight: 700; background: #eef2f7; }
             .q-table tbody tr { cursor: pointer; }
             .q-table tbody tr:hover { background: #eaf2ff !important; }
+            .assunto-cell {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+                line-height: 1.4;
+            }
         </style>
         """
     )
@@ -260,7 +277,15 @@ def main_page() -> None:
         with ui.row().classes("w-full items-center justify-between"):
             total_label = ui.label()
             ui.label("Dica: dê duplo clique em uma linha para editar ou excluir.").classes("text-gray-600")
-        process_table = ui.table(columns=columns, rows=list_processes(), row_key="id", pagination={"rowsPerPage": 25}).classes("w-full")
+        process_table = ui.table(columns=columns, rows=list_processes(), row_key="id", pagination={"rowsPerPage": 25}).classes("w-full overflow-x-hidden")
+        process_table.add_slot(
+            "body-cell-assunto",
+            """
+            <q-td :props="props">
+                <div class="assunto-cell">{{ props.value || '—' }}</div>
+            </q-td>
+            """,
+        )
         process_table.add_slot(
             "body-cell-link",
             """
