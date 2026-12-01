@@ -204,15 +204,15 @@ def main_page() -> None:
         nonlocal current_id
         current_id = process["id"] if process else None
         dialog.clear()
-        with dialog, ui.card().classes("w-full max-w-3xl"):
+        with dialog, ui.card().classes("w-full max-w-4xl p-6"): 
             ui.label("Editar processo" if process else "Adicionar processo").classes("text-h5")
             ui.label("Preencha os dados abaixo. O link pode ser do Google Drive ou de outro documento.").classes("text-gray-600 mb-2")
-            with ui.column().classes("w-full gap-2"):
-                form_fields["pasta"] = ui.input("Pasta", value=str(process.get("pasta", "") if process else "")).props("outlined dense")
-                form_fields["nome"] = ui.input("Nome / interessado", value=str(process.get("nome", "") if process else "")).props("outlined dense")
-                form_fields["numero"] = ui.textarea("Nº do processo", value=str(process.get("numero", "") if process else "")).props("outlined autogrow")
-                form_fields["assunto"] = ui.textarea("Assunto", value=str(process.get("assunto", "") if process else "")).props("outlined autogrow")
-                form_fields["link"] = ui.input("Link do processo digitalizado", value=str(process.get("link", "") if process else "")).props("outlined dense")
+            with ui.column().classes("w-full gap-3"):
+                form_fields["pasta"] = ui.input("Pasta", value=str(process.get("pasta", "") if process else "")).props("outlined dense").classes("w-full")
+                form_fields["nome"] = ui.input("Nome / interessado", value=str(process.get("nome", "") if process else "")).props("outlined dense").classes("w-full")
+                form_fields["numero"] = ui.textarea("Nº do processo", value=str(process.get("numero", "") if process else "")).props("outlined autogrow").classes("w-full")
+                form_fields["assunto"] = ui.textarea("Assunto", value=str(process.get("assunto", "") if process else "")).props("outlined autogrow").classes("w-full")
+                form_fields["link"] = ui.input("Link do processo digitalizado", value=str(process.get("link", "") if process else "")).props("outlined dense").classes("w-full")
             with ui.row().classes("w-full justify-between mt-4"):
                 if process:
                     ui.button("Excluir", icon="delete", color="negative", on_click=confirm_delete).props("outline")
